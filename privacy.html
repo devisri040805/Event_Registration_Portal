@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - EventHub</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #4ecdc4;
+            --accent-color: #45b7d1;
+            --warm-orange: #ffa726;
+            --coral-pink: #ff7675;
+            --mint-green: #00b894;
+            --sunset-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            --fire-gradient: linear-gradient(45deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            --ocean-gradient: radial-gradient(circle at center, #667eea, #764ba2);
+            --text-dark: #2d3748;
+            --text-light: #718096;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: #1a1a2e;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Magical Floating Background */
+        .magic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(ellipse at top, #1a1a2e, #16213e, #0f3460);
+            animation: mysticalShift 25s ease-in-out infinite;
+        }
+
+        @keyframes mysticalShift {
+            0%, 100% { 
+                background: radial-gradient(ellipse at top, #1a1a2e, #16213e, #0f3460);
+                transform: scale(1) rotate(0deg);
+            }
+            25% { 
+                background: radial-gradient(ellipse at right, #533483, #1a1a2e, #16213e);
+                transform: scale(1.02) rotate(1deg);
+            }
+            50% { 
+                background: radial-gradient(ellipse at bottom, #0f3460, #533483, #1a1a2e);
+                transform: scale(1) rotate(0deg);
+            }
+            75% { 
+                background: radial-gradient(ellipse at left, #16213e, #0f3460, #533483);
+                transform: scale(1.02) rotate(-1deg);
+            }
+        }
+
+        /* Floating Orbs */
+        .orb-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), transparent);
+            animation: orbFloat 15s ease-in-out infinite;
+            filter: blur(1px);
+        }
+
+        .orb:nth-child(1) {
+            width: 20px;
+            height: 20px;
+            top: 20%;
+            left: 10%;
+            background: radial-gradient(circle, rgba(255, 107, 107, 0.6), transparent);
+            animation-delay: -2s;
+            animation-duration: 20s;
+        }
+
+        .orb:nth-child(2) {
+            width: 35px;
+            height: 35px;
+            top: 60%;
+            left: 80%;
+            background: radial-gradient(circle, rgba(78, 205, 196, 0.6), transparent);
+            animation-delay: -5s;
+            animation-duration: 25s;
+        }
+
+        .orb:nth-child(3) {
+            width: 15px;
+            height: 15px;
+            top: 80%;
+            left: 20%;
+            background: radial-gradient(circle, rgba(69, 183, 209, 0.6), transparent);
+            animation-delay: -8s;
+            animation-duration: 18s;
+        }
+
+        .orb:nth-child(4) {
+            width: 40px;
+            height: 40px;
+            top: 30%;
+            left: 70%;
+            background: radial-gradient(circle, rgba(255, 167, 38, 0.6), transparent);
+            animation-delay: -12s;
+            animation-duration: 30s;
+        }
+
+        .orb:nth-child(5) {
+            width: 25px;
+            height: 25px;
+            top: 10%;
+            left: 50%;
+            background: radial-gradient(circle, rgba(240, 147, 251, 0.6), transparent);
+            animation-delay: -15s;
+            animation-duration: 22s;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { 
+                transform: translateY(0px) translateX(0px) scale(1); 
+                opacity: 0.4;
+            }
+            25% { 
+                transform: translateY(-30px) translateX(20px) scale(1.1); 
+                opacity: 0.8;
+            }
+            50% { 
+                transform: translateY(-60px) translateX(-10px) scale(0.9); 
+                opacity: 0.6;
+            }
+            75% { 
+                transform: translateY(-20px) translateX(-30px) scale(1.05); 
+                opacity: 0.7;
+            }
+        }
+
+        /* Header with Morphing Logo */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(26, 26, 46, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid transparent;
+            border-image: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1) 1;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #ffa726);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: logoShimmer 4s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: #ff6b6b;
+            animation: iconPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes logoShimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); color: #ff6b6b; }
+            50% { transform: scale(1.1); color: #4ecdc4; }
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            background: linear-gradient(45deg, rgba(255, 107, 107, 0.2), rgba(78, 205, 196, 0.2));
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        .nav-link:hover {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Main Container with Holographic Effect */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .privacy-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(30px);
+            border-radius: 35px;
+            border: 2px solid transparent;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.05)),
+                              linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1, #ffa726);
+            background-origin: border-box;
+            background-clip: content-box, border-box;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            animation: cardGlow 8s ease-in-out infinite;
+        }
+
+        @keyframes cardGlow {
+            0%, 100% { 
+                box-shadow: 
+                    0 20px 60px rgba(0, 0, 0, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                    0 0 80px rgba(255, 107, 107, 0.1);
+            }
+            33% { 
+                box-shadow: 
+                    0 20px 60px rgba(0, 0, 0, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                    0 0 80px rgba(78, 205, 196, 0.1);
+            }
+            66% { 
+                box-shadow: 
+                    0 20px 60px rgba(0, 0, 0, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                    0 0 80px rgba(69, 183, 209, 0.1);
+            }
+        }
+
+        .privacy-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #ffa726, #ff6b6b);
+            background-size: 200% 100%;
+            animation: borderFlow 6s linear infinite;
+        }
+
+        @keyframes borderFlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* Header Section */
+        .privacy-header {
+            text-align: center;
+            padding: 4rem 3rem 3rem;
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 107, 0.1) 0%, 
+                rgba(78, 205, 196, 0.1) 50%, 
+                rgba(69, 183, 209, 0.1) 100%);
+            border-radius: 35px 35px 0 0;
+            position: relative;
+        }
+
+        .privacy-title {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleShine 5s ease-in-out infinite;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .privacy-title i {
+            color: #ff6b6b;
+            animation: iconRotate 3s ease-in-out infinite;
+        }
+
+        @keyframes titleShine {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes iconRotate {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(15deg) scale(1.1); }
+        }
+
+        .privacy-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-weight: 300;
+        }
+
+        .last-updated-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            color: white;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Content Sections */
+        .privacy-content {
+            padding: 3rem;
+            color: white;
+        }
+
+        .privacy-section {
+            margin-bottom: 4rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: sectionFadeIn 0.8s ease-out forwards;
+        }
+
+        .privacy-section:nth-child(1) { animation-delay: 0.1s; }
+        .privacy-section:nth-child(2) { animation-delay: 0.2s; }
+        .privacy-section:nth-child(3) { animation-delay: 0.3s; }
+        .privacy-section:nth-child(4) { animation-delay: 0.4s; }
+        .privacy-section:nth-child(5) { animation-delay: 0.5s; }
+        .privacy-section:nth-child(6) { animation-delay: 0.6s; }
+        .privacy-section:nth-child(7) { animation-delay: 0.7s; }
+        .privacy-section:nth-child(8) { animation-delay: 0.8s; }
+
+        @keyframes sectionFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: white;
+        }
+
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+            animation: iconBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .section-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .section-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Interactive Info Cards */
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.8s ease;
+        }
+
+        .info-card:hover::before {
+            left: 100%;
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .card-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+        }
+
+        /* Animated Privacy List */
+        .privacy-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .privacy-list li {
+            padding: 1.2rem 1.8rem;
+            margin-bottom: 1rem;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            border-left: 4px solid;
+            border-image: linear-gradient(45deg, #ff6b6b, #4ecdc4) 1;
+            transition: all 0.3s ease;
+            position: relative;
+            transform: translateX(-20px);
+            opacity: 0;
+            animation: listItemSlide 0.6s ease-out forwards;
+        }
+
+        .privacy-list li:nth-child(1) { animation-delay: 0.1s; }
+        .privacy-list li:nth-child(2) { animation-delay: 0.2s; }
+        .privacy-list li:nth-child(3) { animation-delay: 0.3s; }
+        .privacy-list li:nth-child(4) { animation-delay: 0.4s; }
+        .privacy-list li:nth-child(5) { animation-delay: 0.5s; }
+        .privacy-list li:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes listItemSlide {
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .privacy-list li:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(255, 107, 107, 0.2);
+        }
+
+        .privacy-list li::before {
+            content: '🔐';
+            position: absolute;
+            left: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Spectacular Rights Section */
+        .rights-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .right-card {
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 107, 0.1) 0%, 
+                rgba(78, 205, 196, 0.1) 100%);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 2px solid transparent;
+            background-image: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(78, 205, 196, 0.1)),
+                              linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            background-origin: border-box;
+            background-clip: content-box, border-box;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .right-card::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1), transparent);
+            transition: all 0.4s ease;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .right-card:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .right-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .right-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa726);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        .right-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .right-desc {
+            color: rgba(255, 255, 255, 0.8);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Contact Section - Cosmic Design */
+        .contact-cosmic {
+            margin-top: 4rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            border-radius: 25px;
+            padding: 4rem 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-cosmic::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: cosmicRotate 20s linear infinite;
+        }
+
+        @keyframes cosmicRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .contact-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-5px);
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        /* Scroll Progress */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #ffa726);
+            z-index: 1001;
+            transition: width 0.1s ease;
+        }
+
+        /* Floating Action Button */
+        .floating-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+            opacity: 0;
+            transform: scale(0);
+        }
+
+        .floating-btn.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.1) rotate(360deg);
+            box-shadow: 0 15px 35px rgba(255, 107, 107, 0.6);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .container { padding: 2rem 1rem; }
+            .privacy-header, .privacy-content { padding: 2rem; }
+            .privacy-title { 
+                font-size: 2.5rem; 
+                flex-direction: column; 
+                gap: 0.5rem; 
+            }
+            .section-title { font-size: 1.8rem; }
+            .info-cards, .rights-showcase { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .nav-container { padding: 0 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="magic-bg"></div>
+    
+    <div class="orb-container">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+    
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-user-lock"></i>
+                EventHub
+            </div>
+            <a href="#" class="nav-link">
+                <i class="fas fa-home me-2"></i>Back to Portal
+            </a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="privacy-card">
+            <div class="privacy-header">
+                <h1 class="privacy-title">
+                    <i class="fas fa-shield-heart"></i>
+                    Privacy Policy
+                </h1>
+                <p class="privacy-subtitle">
+                    Your data is precious to us. Discover how we protect, respect, and empower your digital privacy in the most transparent way possible.
+                </p>
+                <div class="last-updated-badge">
+                    <i class="fas fa-sync-alt"></i>
+                    <span>Last updated: September 14, 2025</span>
+                </div>
+            </div>
+            
+            <div class="privacy-content">
+                <section class="privacy-section">
+                    <h2 class="section-title">
+                        <div class="section-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        What Information We Collect
+                    </h2>
+                    <div class="section-content">
+                        <p>We believe in radical transparency about data collection. Here's exactly what we gather and why:</p>
+                        
+                        <div class="info-cards">
+                            <div class="info-card">
+                                <div class="card-icon">👤</div>
+                                <h3 class="card-title">Identity Information</h3>
+                                <p class="card-description">Your name, email, phone number, and professional details needed for event registration and communication.</p>
+                            </div>
+                            <div class="info-card">
+                                <div class="card-icon">🎯</div>
+                                <h3 class="card-title">Preferences & Interests</h3>
+                                <p class="card-description">Event categories you love, dietary restrictions, accessibility needs, and communication preferences.</p>
+                            </div>
+                            <div class="info-card">
+                                <div class="card-icon">📊</div>
+                                <h3 class="card-title">Usage Analytics</h3>
+                                <p class="card-description">How you interact with our platform - pages visited, features used, and engagement patterns (anonymized).</p>
+                            </div>
+                            <div class="info-card">
+                                <div class="card-icon">🔧</div>
+                                <h3 class="card-title">Technical Data</h3>
+                                <p class="card-description">Device information, browser type, IP address, and performance metrics to optimize your experience.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="privacy-section">
+                    <h2 class="section-title">
+                        <div class="section-icon">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        How We Use Your Data
+                    </h2>
+                    <div class="section-content">
+                        <p>Your data powers amazing experiences. Here's how we transform information into value:</p>
+                        <ul class="privacy-list">
+                            <li>🎪 Create personalized event recommendations that match your interests perfectly</li>
+                            <li>📧 Send you timely updates about events, changes, and important announcements</li>
+                            <li>🛡️ Protect your account with advanced security monitoring and fraud prevention</li>
+                            <li>📈 Improve our platform based on user behavior and feedback patterns</li>
+                            <li>🎨 Customize your dashboard and interface for the best user experience</li>
+                            <li>📞 Provide responsive customer support when you need assistance</li>
+                            <li>⚖️ Comply with legal requirements and resolve any disputes fairly</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="privacy-section">
+                    <h2 class="section-title">
+                        <div class="section-icon">
+                            <i class="fas fa-share-nodes"></i>
+                        </div>
+                        Data Sharing & Third Parties
+                    </h2>
+                    <div class="section-content">
+                        <p>We're extremely selective about data sharing. Your information is shared only when necessary:</p>
+                        <ul class="privacy-list">
+                            <li>🎫 Event organizers receive minimal details needed for event management and attendance tracking</li>
+                            <li>🔒 Trusted service providers who help us operate our platform (with strict data protection agreements)</li>
+                            <li>⚖️ Legal authorities when required by law or to protect rights and safety</li>
+                            <li>🏢 Business partners only with your explicit consent for specific collaborations</li>
+                            <li>🔄 During company mergers or acquisitions (with continued privacy protection guarantees)</li>
+                        </ul>
+                        <p><strong>We NEVER sell your personal data to marketers, advertisers, or data brokers. Period.</strong></p>
+                    </div>
+                </section>
+
+                <section class="privacy-section">
+                    <h2 class="section-title">
+                        <div class="section-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        Your Privacy Rights
+                    </h2>
+                    <div class="section-content">
+                        <p>You have powerful rights over your data. Exercise them anytime:</p>
+                        
+                        <div class="rights-showcase">
+                            <div class="right-card">
+                                <div class="right-icon">
+                                    <i class="fas fa-eye"></i>
+                                </div>
+                                <h3 class="right-title">Access & Download</h3>
+                                <p class="right-desc">View and export all your personal data in a convenient format</p>
+                            </div>
+                            <div class="right-card">
+                                <div class="right-icon">
+                                    <i class="fas fa-edit"></i>
+                                </div>
+                                <h3 class="right-title">Correct & Update</h3>
+                                <p class="right-desc">Fix any incorrect information in your profile instantly</p>
+                            </div>
+                            <div class="right-card">
+                                <div class="right-icon">
+                                    <i class="fas fa-trash-alt"></i>
+                                </div>
+                                <h3 class="right-title">Delete Forever</h3>
+                                <p class="right-desc">Permanently remove your data from our systems</p>
+                            </div>
+                            <div class="right-card">
+                                <div class="right-icon">
+                                    <i class="fas fa-ban"></i>
+                                </div>
+                                <h3 class="right-title">Object & Restrict</h3>
+                                <p class="right-desc">Stop specific types of data processing</p>
+                            </div>
+                            <div class="right-card">
+                                <div class="right-icon">
+                                    <i class="fas fa-shipping-fast"></i>
+                                </div>
+                                <h3 class="right-title">Data Portability</h3>
+                                <p class="right-desc">Transfer your data to other services seamlessly</p>
+                            </div>
+                            <div class="right-card">
+                                <div class="right-icon">
+                                    <i class="fas fa-user-shield"></i>
+                                </div>
+                                <h3 class="right-title">Privacy First</h3>
+                                <p class="right-desc">Opt-out of non-essential data collection</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="privacy-section">
+                    <h2 class="section-title">
+                        <div class="section-icon">
+                            <i class="fas fa-fortress"></i>
+                        </div>
+                        Security & Protection
+                    </h2>
+                    <div class="section-content">
+                        <p>Your data security is our obsession. We employ military-grade protection:</p>
+                        <ul class="privacy-list">
+                            <li>🔐 End-to-end encryption for all sensitive data transmission and storage</li>
+                            <li>🛡️ Multi-factor authentication and advanced access controls</li>
+                            <li>🔍 Continuous security monitoring and threat detection systems</li>
+                            <li>🏰 Regular penetration testing and security audits by experts</li>
+                            <li>📚 Comprehensive staff training on data protection best practices</li>
+                            <li>⚡ Instant incident response protocols for any security concerns</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="privacy-section">
+                    <h2 class="section-title">
+                        <div class="section-icon">
+                            <i class="fas fa-cookie-bite"></i>
+                        </div>
+                        Cookies & Tracking
+                    </h2>
+                    <div class="section-content">
+                        <p>We use cookies to enhance your experience, not invade your privacy:</p>
+                        
+                        <div class="info-cards">
+                            <div class="info-card">
+                                <div class="card-icon">⚡</div>
+                                <h3 class="card-title">Essential Cookies</h3>
+                                <p class="card-description">Required for login, security, and basic functionality. Cannot be disabled.</p>
+                            </div>
+                            <div class="info-card">
+                                <div class="card-icon">📊</div>
+                                <h3 class="card-title">Analytics Cookies</h3>
+                                <p class="card-description">Help us understand usage patterns to improve our platform (anonymized).</p>
+                            </div>
+                            <div class="info-card">
+                                <div class="card-icon">🎨</div>
+                                <h3 class="card-title">Preference Cookies</h3>
+                                <p class="card-description">Remember your settings, theme choices, and personalization options.</p>
+                            </div>
+                        </div>
+                        
+                        <p>You have full control over optional cookies through your browser settings or our cookie preferences center.</p>
+                    </div>
+                </section>
+
+                <section class="privacy-section">
+                    <h2 class="section-title">
+                        <div class="section-icon">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                        Data Retention
+                    </h2>
+                    <div class="section-content">
+                        <p>We keep your data only as long as necessary:</p>
+                        <ul class="privacy-list">
+                            <li>👤 Active account data: Retained while your account exists</li>
+                            <li>🎪 Event history: 3 years after event completion for analytics</li>
+                            <li>💬 Support communications: 2 years for service improvement</li>
+                            <li>📊 Anonymized analytics: 12 months maximum</li>
+                            <li>⚖️ Legal compliance data: As required by applicable laws</li>
+                            <li>🗑️ Deleted accounts: 30-day recovery period, then permanent deletion</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="privacy-section">
+                    <h2 class="section-title">
+                        <div class="section-icon">
+                            <i class="fas fa-globe-americas"></i>
+                        </div>
+                        International Transfers
+                    </h2>
+                    <div class="section-content">
+                        <p>Your data may travel across borders, but it's always protected:</p>
+                        <ul class="privacy-list">
+                            <li>🌍 We use only EU-approved data transfer mechanisms</li>
+                            <li>📜 Standard Contractual Clauses ensure consistent protection</li>
+                            <li>🔒 Additional safeguards for countries without adequate privacy laws</li>
+                            <li>🛡️ Regular compliance audits for all international partners</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="privacy-section">
+                    <h2 class="section-title">
+                        <div class="section-icon">
+                            <i class="fas fa-baby"></i>
+                        </div>
+                        Children's Privacy
+                    </h2>
+                    <div class="section-content">
+                        <p>We take children's privacy extremely seriously:</p>
+                        <ul class="privacy-list">
+                            <li>🚫 No data collection from users under 16 without parental consent</li>
+                            <li>👨‍👩‍👧 Special protections for minors participating in events</li>
+                            <li>🗑️ Immediate deletion of data if we discover underage users</li>
+                            <li>📞 Direct communication with parents/guardians for consent</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <div class="contact-cosmic">
+                    <div class="contact-content">
+                        <h3 class="contact-title">
+                            <i class="fas fa-rocket me-3"></i>
+                            Privacy Questions? We're Here!
+                        </h3>
+                        <p style="color: rgba(255, 255, 255, 0.9); font-size: 1.2rem; margin-bottom: 2rem;">
+                            Our dedicated Privacy Team is passionate about protecting your rights. Reach out anytime!
+                        </p>
+                        
+                        <div class="contact-grid">
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <h4>Email Us</h4>
+                                <p>privacy@eventhub.com</p>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-phone-alt"></i>
+                                <h4>Call Us</h4>
+                                <p>+91 9876543210</p>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <h4>Visit Us</h4>
+                                <p>Dindigul, TamilNadu, India.</p>
+                            </div>
+                            <!-- <div class="contact-item">
+                                <i class="fas fa-comments"></i>
+                                <h4>Live Chat</h4>
+                                <p>Available 24/7</p>
+                            </div> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="floating-btn" id="floatingBtn" onclick="scrollToTop()">
+        <i class="fas fa-rocket"></i>
+    </button>
+
+    <script>
+        // Scroll Progress Bar
+        window.addEventListener('scroll', function() {
+            const scrolled = (window.pageYOffset / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            document.getElementById('scrollProgress').style.width = scrolled + '%';
+            
+            // Show/Hide Floating Button
+            const floatingBtn = document.getElementById('floatingBtn');
+            if (window.pageYOffset > 300) {
+                floatingBtn.classList.add('visible');
+            } else {
+                floatingBtn.classList.remove('visible');
+            }
+        });
+
+        // Smooth Scroll to Top
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Add interactive sparkle effect on mouse move
+        document.addEventListener('mousemove', function(e) {
+            if (Math.random() > 0.9) {
+                createSparkle(e.clientX, e.clientY);
+            }
+        });
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.style.position = 'fixed';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            sparkle.style.width = '4px';
+            sparkle.style.height = '4px';
+            sparkle.style.background = '#ff6b6b';
+            sparkle.style.borderRadius = '50%';
+            sparkle.style.pointerEvents = 'none';
+            sparkle.style.zIndex = '9999';
+            sparkle.style.animation = 'sparkle 1s ease-out forwards';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => {
+                document.body.removeChild(sparkle);
+            }, 1000);
+        }
+
+        // Add sparkle keyframes
+        const sparkleCSS = `
+            @keyframes sparkle {
+                0% { 
+                    transform: scale(0) rotate(0deg); 
+                    opacity: 1; 
+                }
+                50% { 
+                    transform: scale(1) rotate(180deg); 
+                    opacity: 1; 
+                }
+                100% { 
+                    transform: scale(0) rotate(360deg); 
+                    opacity: 0; 
+                }
+            }
+        `;
+        
+        const style = document.createElement('style');
+        style.textContent = sparkleCSS;
+        document.head.appendChild(style);
+
+        // Enhanced card interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.info-card, .right-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-15px) scale(1.05)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
